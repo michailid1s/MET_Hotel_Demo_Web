@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE MET HOTEL — Thessaloniki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #8B6914;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --dark2: #1A1A1A;
+    --dark3: #222222;
+    --white: #F5F2EC;
+    --white2: #EDE8DC;
+    --grey: #888880;
+    --transition: 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+ 
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+ 
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease-out, width 0.4s, height 0.4s, opacity 0.3s;
+  }
+  body:hover .cursor { opacity: 1; }
+ 
+  /* LOADING SCREEN */
+  .loader {
+    position: fixed; inset: 0;
+    background: var(--black);
+    z-index: 10000;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 20px;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  .loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    letter-spacing: 12px;
+    color: var(--gold);
+    opacity: 0;
+    animation: fadeIn 1s 0.5s forwards;
+  }
+  .loader-bar {
+    width: 200px; height: 1px;
+    background: var(--dark3);
+    position: relative; overflow: hidden;
+  }
+  .loader-bar::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gold);
+    transform: translateX(-100%);
+    animation: loadBar 2s 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes loadBar { to { transform: translateX(0); } }
+  @keyframes fadeIn { to { opacity: 1; } }
+ 
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    padding: 28px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 1000;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, transparent 100%);
+    transition: background 0.5s, padding 0.5s;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.97);
+    padding: 18px 60px;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    letter-spacing: 8px;
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 400;
+  }
+  .nav-links { display: flex; gap: 40px; align-items: center; }
+  .nav-links a {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 400;
+    position: relative;
+    opacity: 0.8;
+    transition: opacity 0.3s, color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -3px; left: 0; right: 0;
+    height: 1px; background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-btn {
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    border: 1px solid var(--gold); color: var(--gold);
+    padding: 10px 24px; text-decoration: none; font-weight: 500;
+    transition: background 0.4s, color 0.4s;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .nav-btn:hover { background: var(--gold); color: var(--black); }
+ 
+  /* HERO */
+  .hero {
+    height: 100vh; min-height: 700px;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.15) 40%, rgba(0,0,0,0.7) 100%),
+      url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/13/f8/dd/66/the-met-hotel.jpg?w=900&h=500&s=1') center/cover no-repeat;
+    transform: scale(1.05);
+    transition: transform 8s ease-out;
+  }
+  .hero-bg.loaded { transform: scale(1); }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.5) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 1.2s 0.3s, transform 1.2s 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .hero-content.visible { opacity: 1; transform: translateY(0); }
+  .hero-eyebrow {
+    font-size: 9px; letter-spacing: 6px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px; font-weight: 400;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(64px, 10vw, 130px);
+    line-height: 0.9;
+    font-weight: 300;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+  }
+  .hero-title span { font-style: italic; color: var(--gold-light); }
+  .hero-sub {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    opacity: 0.6; margin-bottom: 50px; font-weight: 300;
+  }
+  .hero-ctas { display: flex; gap: 16px; justify-content: center; align-items: center; }
+  .btn-primary {
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    background: var(--gold); color: var(--black);
+    padding: 16px 36px; text-decoration: none; font-weight: 600;
+    transition: background 0.4s, transform 0.3s;
+    font-family: 'Montserrat', sans-serif;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-secondary {
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.4); color: var(--white);
+    padding: 16px 36px; text-decoration: none; font-weight: 400;
+    transition: border-color 0.4s, color 0.4s;
+    font-family: 'Montserrat', sans-serif;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    z-index: 2; opacity: 0.6;
+  }
+  .hero-scroll span { font-size: 8px; letter-spacing: 4px; text-transform: uppercase; }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollLine 2s infinite;
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+ 
+  /* STATS STRIP */
+  .stats-strip {
+    background: var(--dark2);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 40px 60px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    text-align: center; gap: 0;
+  }
+  .stat-item {
+    padding: 20px 40px;
+    border-right: 1px solid rgba(201,168,76,0.15);
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item.visible { opacity: 1; transform: translateY(0); }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px; font-weight: 300;
+    color: var(--gold); line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    opacity: 0.5; font-weight: 400;
+  }
+ 
+  /* SECTION BASICS */
+  section { padding: 120px 60px; }
+  .section-label {
+    font-size: 9px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px; font-weight: 400;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.05;
+    font-weight: 300; margin-bottom: 24px;
+  }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+  .section-body {
+    font-size: 13px; line-height: 2;
+    opacity: 0.65; max-width: 540px; font-weight: 300;
+  }
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+ 
+  /* ABOUT */
+  #about {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 100px; align-items: center;
+    background: var(--dark);
+  }
+  .about-visual {
+    position: relative; height: 600px;
+  }
+  .about-img-main {
+    position: absolute; inset: 0;
+    background: url('https://lh3.googleusercontent.com/p/AF1QipNLvQ4G6Su_EmFjCh_bnqrvY4QDj1YbJ5UalLE6=s680-w680-h510-rw') center/cover;
+    overflow: hidden;
+  }
+  .about-img-accent {
+    position: absolute; bottom: -30px; right: -30px;
+    width: 220px; height: 280px;
+    background: url('https://lh3.googleusercontent.com/p/AF1QipMj325NymUglLgh-U4nwXKpTtECFKAJegN5iqoD=w600-h485-p-k-no') center/cover;
+    border: 4px solid var(--dark);
+    z-index: 2;
+  }
+  .about-gold-line {
+    position: absolute; top: 40px; left: -20px;
+    width: 2px; height: 80px;
+    background: var(--gold);
+  }
+  .about-text { padding-right: 20px; }
+  .about-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-style: italic;
+    color: var(--gold-light); opacity: 0.8;
+    border-left: 2px solid var(--gold);
+    padding-left: 24px; margin: 32px 0;
+    line-height: 1.6;
+  }
+  .about-features { display: flex; gap: 40px; margin-top: 40px; }
+  .about-feat {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .about-feat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; color: var(--gold); font-weight: 300;
+  }
+  .about-feat-text { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.5; }
+ 
+  /* ROOMS */
+  #rooms { background: var(--black); }
+  .rooms-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-end; margin-bottom: 60px;
+  }
+  .rooms-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-rows: 340px 280px;
+    gap: 16px;
+  }
+  .room-card {
+    position: relative; overflow: hidden;
+    cursor: none;
+  }
+  .room-card:first-child { grid-row: span 2; }
+  .room-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .room-card:hover .room-img { transform: scale(1.08); }
+  .room-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 50%, transparent 100%);
+    transition: background 0.5s;
+  }
+  .room-card:hover .room-overlay {
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0.1) 100%);
+  }
+  .room-info {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 28px 28px;
+  }
+  .room-type { font-size: 8px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .room-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 300; margin-bottom: 10px;
+  }
+  .room-price {
+    font-size: 10px; letter-spacing: 1px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.4s, transform 0.4s;
+  }
+  .room-price span { color: var(--gold); font-size: 20px; font-family: 'Cormorant Garamond', serif; }
+  .room-card:hover .room-price { opacity: 1; transform: translateY(0); }
+  .room-card:first-child .room-name { font-size: 34px; }
+ 
+  /* DINING */
+  #dining {
+    background: var(--dark2);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .dining-images {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; height: 500px;
+  }
+  .dining-img {
+    overflow: hidden;
+  }
+  .dining-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .dining-img:hover img { transform: scale(1.05); }
+  .dining-img:first-child { grid-row: span 2; }
+  .restaurant-list { margin-top: 36px; }
+  .restaurant-item {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: none; transition: border-color 0.3s;
+  }
+  .restaurant-item:hover { border-color: rgba(201,168,76,0.4); }
+  .restaurant-item:last-child { border-bottom: none; }
+  .rest-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400;
+  }
+  .rest-cuisine { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.4; margin-top: 3px; }
+  .rest-arrow { color: var(--gold); font-size: 18px; opacity: 0; transition: opacity 0.3s, transform 0.3s; }
+  .restaurant-item:hover .rest-arrow { opacity: 1; transform: translateX(6px); }
+ 
+  /* AMENITIES */
+  #amenities {
+    background: var(--black);
+    text-align: center;
+  }
+  #amenities .section-title { margin: 0 auto 16px; }
+  #amenities .section-body { margin: 0 auto 80px; }
+  .amenities-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+  .amenity-card {
+    background: var(--dark2);
+    padding: 50px 30px;
+    text-align: center;
+    position: relative; overflow: hidden;
+    transition: background 0.4s;
+  }
+  .amenity-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px; background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .amenity-card:hover { background: var(--dark3); }
+  .amenity-card:hover::before { transform: scaleX(1); }
+  .amenity-icon {
+    font-size: 36px; margin-bottom: 20px;
+    display: block; line-height: 1;
+  }
+  .amenity-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; margin-bottom: 10px; font-weight: 400;
+  }
+  .amenity-desc { font-size: 11px; opacity: 0.45; line-height: 1.8; }
+ 
+  /* SKY BAR */
+  .skybar {
+    position: relative; height: 80vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .skybar-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.6) 100%),
+      url('https://thessalonikihotels.travel/wp-content/uploads/2022/11/THE-MET-HTL-WEDDING-SET-UP-SKY-BAR-resized.jpg') center/cover no-repeat;
+    transform: scale(1);
+    transition: transform 0.5s;
+  }
+  .skybar:hover .skybar-bg { transform: scale(1.02); }
+  .skybar-content { position: relative; z-index: 2; text-align: center; }
+  .skybar-content .section-title { font-size: clamp(44px, 6vw, 80px); }
+  .skybar-badge {
+    display: inline-block;
+    border: 1px solid rgba(201,168,76,0.6);
+    padding: 8px 20px; margin-bottom: 20px;
+    font-size: 8px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .skybar-detail {
+    font-size: 11px; letter-spacing: 2px; opacity: 0.6;
+    margin-top: 20px; font-style: italic;
+    font-family: 'Cormorant Garamond', serif; font-size: 18px;
+  }
+ 
+  /* GALLERY */
+  #gallery { background: var(--dark); padding-bottom: 0; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: 300px 300px;
+    margin-top: 60px;
+  }
+  .gallery-item {
+    overflow: hidden; position: relative;
+    cursor: none;
+  }
+  .gallery-item:nth-child(1) { grid-column: span 2; }
+  .gallery-item:nth-child(4) { grid-column: span 2; }
+  .gallery-item:nth-child(6) { grid-column: span 3; }
+  .gallery-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s;
+    filter: brightness(0.85);
+  }
+  .gallery-item:hover img { transform: scale(1.08); filter: brightness(1); }
+  .gallery-item::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0);
+    transition: background 0.4s;
+  }
+  .gallery-item:hover::after { background: rgba(201,168,76,0.05); }
+ 
+  /* ART COLLECTION */
+  #art {
+    background: var(--dark2);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .art-text { order: 2; }
+  .art-visual {
+    order: 1;
+    position: relative; height: 500px;
+  }
+  .art-frame {
+    position: absolute;
+    border: 2px solid rgba(201,168,76,0.3);
+    overflow: hidden;
+  }
+  .art-frame:nth-child(1) {
+    top: 0; left: 0; right: 80px; bottom: 80px;
+  }
+  .art-frame:nth-child(2) {
+    bottom: 0; right: 0; width: 200px; height: 240px;
+    border-color: var(--gold);
+  }
+  .art-frame img { width: 100%; height: 100%; object-fit: cover; }
+  .art-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 8px; letter-spacing: 3px; text-transform: uppercase;
+    padding: 6px 14px; margin-bottom: 24px; font-weight: 600;
+  }
+ 
+  /* LOCATION */
+  #location {
+    background: var(--black);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .location-map {
+    height: 440px;
+    background: var(--dark2);
+    position: relative; overflow: hidden;
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+  .map-placeholder {
+    width: 100%; height: 100%;
+    background:
+      linear-gradient(rgba(201,168,76,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.05) 1px, transparent 1px),
+      var(--dark2);
+    background-size: 40px 40px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .map-pin {
+    width: 16px; height: 16px;
+    background: var(--gold);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    position: relative;
+  }
+  .map-pin::after {
+    content: '';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px; height: 6px;
+    background: var(--black); border-radius: 50%;
+  }
+  .map-pulse {
+    position: absolute;
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    animation: pulse 2s infinite;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+  }
+  @keyframes pulse {
+    0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0.8; }
+    100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+  }
+  .location-details { margin-top: 36px; }
+  .location-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .location-item:last-child { border-bottom: none; }
+  .loc-icon { color: var(--gold); font-size: 16px; margin-top: 2px; }
+  .loc-title { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.4; margin-bottom: 4px; }
+  .loc-value { font-size: 13px; opacity: 0.85; }
+ 
+  /* CONTACT / BOOKING */
+  #booking {
+    background: var(--dark2);
+    text-align: center;
+    padding: 120px 60px;
+    position: relative; overflow: hidden;
+  }
+  #booking::before {
+    content: 'THE MET';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 200px; font-weight: 300;
+    color: rgba(201,168,76,0.03);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 20px;
+  }
+  .booking-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 6vw, 80px);
+    font-weight: 300; margin-bottom: 20px;
+  }
+  .booking-sub { font-size: 12px; letter-spacing: 2px; opacity: 0.5; margin-bottom: 60px; }
+  .booking-form {
+    display: flex; gap: 12px; justify-content: center;
+    flex-wrap: wrap; max-width: 800px; margin: 0 auto 40px;
+  }
+  .booking-input {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white); padding: 16px 20px;
+    font-size: 11px; letter-spacing: 1px;
+    font-family: 'Montserrat', sans-serif;
+    flex: 1; min-width: 180px;
+    transition: border-color 0.3s;
+    outline: none;
+  }
+  .booking-input:focus { border-color: var(--gold); }
+  .booking-input::placeholder { opacity: 0.35; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; }
+  .booking-submit {
+    background: var(--gold); color: var(--black);
+    padding: 16px 40px; border: none;
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    font-family: 'Montserrat', sans-serif; font-weight: 600;
+    cursor: none; transition: background 0.3s, transform 0.3s;
+  }
+  .booking-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .booking-contact {
+    display: flex; gap: 60px; justify-content: center;
+    margin-top: 40px; padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .contact-item { text-align: center; }
+  .contact-label { font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .contact-value { font-size: 13px; opacity: 0.7; }
+ 
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    padding: 60px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 60px;
+  }
+  .footer-brand {}
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; letter-spacing: 8px; color: var(--gold);
+    display: block; margin-bottom: 16px;
+  }
+  .footer-tagline { font-size: 10px; opacity: 0.35; letter-spacing: 2px; line-height: 1.8; }
+  .footer-col h4 {
+    font-size: 8px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px; font-weight: 500;
+  }
+  .footer-col a, .footer-col p {
+    display: block; font-size: 11px; opacity: 0.45;
+    text-decoration: none; margin-bottom: 10px;
+    line-height: 1.8; transition: opacity 0.3s, color 0.3s;
+  }
+  .footer-col a:hover { opacity: 0.9; color: var(--gold); }
+  .footer-bottom {
+    background: var(--black);
+    padding: 20px 60px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 9px; opacity: 0.3; letter-spacing: 1px;
+  }
+  .footer-social { display: flex; gap: 24px; }
+  .social-link {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; color: var(--white);
+    opacity: 0.4; transition: opacity 0.3s, color 0.3s;
+  }
+  .social-link:hover { opacity: 1; color: var(--gold); }
+ 
+  /* AWARDS STRIP */
+  .awards-strip {
+    background: var(--dark3);
+    padding: 30px 60px;
+    display: flex; gap: 60px; align-items: center;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    overflow: hidden;
+  }
+  .awards-label { font-size: 8px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+  .awards-track {
+    display: flex; gap: 60px; align-items: center;
+    animation: scroll-awards 20s linear infinite;
+    white-space: nowrap;
+  }
+  .award-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px; opacity: 0.4; white-space: nowrap;
+    font-style: italic;
+  }
+  @keyframes scroll-awards {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+ 
+  /* MARQUEE STRIP */
+  .marquee-strip {
+    background: var(--gold);
+    padding: 14px 0; overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; gap: 0;
+    animation: marquee 15s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    color: var(--black); font-size: 9px;
+    letter-spacing: 4px; text-transform: uppercase;
+    padding: 0 30px; font-weight: 600;
+    display: flex; gap: 30px; align-items: center;
+  }
+  .marquee-dot { width: 4px; height: 4px; background: rgba(0,0,0,0.4); border-radius: 50%; display: inline-block; }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+ 
+  /* PARALLAX QUOTE */
+  .parallax-quote {
+    background: var(--dark);
+    padding: 100px 60px;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .parallax-quote blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 300; font-style: italic;
+    line-height: 1.4; max-width: 900px; margin: 0 auto;
+    color: var(--white);
+  }
+  .parallax-quote cite {
+    display: block; margin-top: 30px;
+    font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); font-style: normal;
+  }
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 160px; color: var(--gold); opacity: 0.08;
+    position: absolute; top: -10px; left: 50px; line-height: 1;
+  }
+ 
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    nav { padding: 20px 30px; }
+    section { padding: 80px 30px; }
+    #about, #dining, #art, #location { grid-template-columns: 1fr; gap: 40px; }
+    .rooms-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .rooms-grid .room-card:first-child { grid-row: span 1; }
+    .stats-strip { grid-template-columns: repeat(2, 1fr); }
+    .amenities-grid { grid-template-columns: repeat(2, 1fr); }
+    footer { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    .gallery-item:nth-child(1), .gallery-item:nth-child(4), .gallery-item:nth-child(6) { grid-column: span 1; }
+    nav.scrolled { padding: 14px 30px; }
+  }
+</style>
+</head>
+<body>
+ 
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+ 
+<!-- Loader -->
+<div class="loader" id="loader">
+  <div class="loader-logo">THE MET</div>
+  <div class="loader-bar"></div>
+</div>
+ 
+<!-- Navigation -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">THE MET</a>
+  <div class="nav-links">
+    <a href="#about">Hotel</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#dining">Dining</a>
+    <a href="#amenities">Spa & Wellness</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#booking" class="nav-btn">Reserve Now</a>
+  </div>
+</nav>
+ 
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content" id="heroContent">
+    <p class="hero-eyebrow">Member of Design Hotels™ · Thessaloniki, Greece</p>
+    <h1 class="hero-title">The <span>Met</span><br>Hotel</h1>
+    <p class="hero-sub">Where Art Meets Metropolitan Luxury</p>
+    <div class="hero-ctas">
+      <a href="#booking" class="btn-primary">Book Your Stay</a>
+      <a href="#about" class="btn-secondary">Discover More</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+ 
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <div class="marquee-item">5-Star Luxury Hotel <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Design Hotels™ Member <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Marriott Bonvoy Partner <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Rooftop Sky Bar <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Art Gallery Hotel <span class="marquee-dot"></span></div>
+    <div class="marquee-item">New Harbour Thessaloniki <span class="marquee-dot"></span></div>
+    <div class="marquee-item">22-Carat Gold Long Bar <span class="marquee-dot"></span></div>
+    <div class="marquee-item">360° Panoramic Views <span class="marquee-dot"></span></div>
+    <div class="marquee-item">5-Star Luxury Hotel <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Design Hotels™ Member <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Marriott Bonvoy Partner <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Rooftop Sky Bar <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Art Gallery Hotel <span class="marquee-dot"></span></div>
+    <div class="marquee-item">New Harbour Thessaloniki <span class="marquee-dot"></span></div>
+    <div class="marquee-item">22-Carat Gold Long Bar <span class="marquee-dot"></span></div>
+    <div class="marquee-item">360° Panoramic Views <span class="marquee-dot"></span></div>
+  </div>
+</div>
+ 
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stat-item reveal">
+    <div class="stat-num" data-target="212">0</div>
+    <div class="stat-label">Rooms & Suites</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-1">
+    <div class="stat-num" data-target="7">0</div>
+    <div class="stat-label">Floor Sky Pool & Bar</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-2">
+    <div class="stat-num" data-target="13">0</div>
+    <div class="stat-label">Meeting Rooms</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-3">
+    <div class="stat-num" data-target="360">0</div>
+    <div class="stat-label">Degree City Views</div>
+  </div>
+</div>
+ 
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual reveal">
+    <div class="about-img-main"></div>
+    <div class="about-img-accent"></div>
+    <div class="about-gold-line"></div>
+  </div>
+  <div class="about-text">
+    <p class="section-label reveal">About The Met Hotel</p>
+    <h2 class="section-title reveal reveal-delay-1">A Metropolitan<br><em>Masterpiece</em></h2>
+    <p class="section-body reveal reveal-delay-2">
+      Located in Thessaloniki's vibrant new harbour district, The Met Hotel is a distinguished member of Design Hotels™ — a rare fusion of world-class art, architectural brilliance, and uncompromising luxury. Designed by architect Tasos Zeppos, every corner of The Met is a testament to visionary aesthetics.
+    </p>
+    <blockquote class="about-quote reveal reveal-delay-3">
+      "An astonishing collection of world-class works of art by leading exponents of the international avant-garde."
+    </blockquote>
+    <div class="about-features reveal reveal-delay-4">
+      <div class="about-feat">
+        <span class="about-feat-num">5★</span>
+        <span class="about-feat-text">Luxury Rating</span>
+      </div>
+      <div class="about-feat">
+        <span class="about-feat-num">22K</span>
+        <span class="about-feat-text">Gold-Plated Bar</span>
+      </div>
+      <div class="about-feat">
+        <span class="about-feat-num">18m</span>
+        <span class="about-feat-text">Outdoor Pool</span>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- AWARDS STRIP -->
+<div class="awards-strip">
+  <span class="awards-label">Recognition</span>
+  <div class="awards-track">
+    <span class="award-item">Design Hotels™ Member</span>
+    <span class="award-item">·</span>
+    <span class="award-item">Marriott Bonvoy Partner Hotel</span>
+    <span class="award-item">·</span>
+    <span class="award-item">Green Key Certified</span>
+    <span class="award-item">·</span>
+    <span class="award-item">Greek Breakfast Initiative</span>
+    <span class="award-item">·</span>
+    <span class="award-item">Tripadvisor Travelers' Choice</span>
+    <span class="award-item">·</span>
+    <span class="award-item">Design Hotels™ Member</span>
+    <span class="award-item">·</span>
+    <span class="award-item">Marriott Bonvoy Partner Hotel</span>
+    <span class="award-item">·</span>
+    <span class="award-item">Green Key Certified</span>
+    <span class="award-item">·</span>
+    <span class="award-item">Greek Breakfast Initiative</span>
+    <span class="award-item">·</span>
+    <span class="award-item">Tripadvisor Travelers' Choice</span>
+    <span class="award-item">·</span>
+  </div>
+</div>
+ 
+<!-- ROOMS -->
+<section id="rooms">
+  <div class="rooms-header">
+    <div>
+      <p class="section-label reveal">Accommodations</p>
+      <h2 class="section-title reveal reveal-delay-1">Rooms <em>&</em> Suites</h2>
+    </div>
+    <a href="#booking" class="btn-secondary reveal reveal-delay-2">View All Rooms →</a>
+  </div>
+  <div class="rooms-grid reveal">
+    <div class="room-card">
+      <img class="room-img" src="https://www.themethotel.gr/wp-content/uploads/2017/09/themet_suite.jpg" alt="Met Suite">
+      <div class="room-overlay"></div>
+      <div class="room-info">
+        <div class="room-type">Signature</div>
+        <div class="room-name">The Met Suite</div>
+        <div class="room-price">From <span>€420</span> / night</div>
+      </div>
+    </div>
+    <div class="room-card">
+      <img class="room-img" src="https://be.synxis.com/shs-ngbe-image-resizer/images/hotel/51857/images/room/deluxe-room-be-01.jpg" alt="Deluxe Room">
+      <div class="room-overlay"></div>
+      <div class="room-info">
+        <div class="room-type">Premium</div>
+        <div class="room-name">Deluxe Harbour View</div>
+        <div class="room-price">From <span>€220</span> / night</div>
+      </div>
+    </div>
+    <div class="room-card">
+      <img class="room-img" src="https://be.synxis.com/shs-ngbe-image-resizer/images/hotel/51857/images/room/executive-room-be-01.jpg" alt="Junior Suite">
+      <div class="room-overlay"></div>
+      <div class="room-info">
+        <div class="room-type">Suite</div>
+        <div class="room-name">Junior Suite</div>
+        <div class="room-price">From <span>€280</span> / night</div>
+      </div>
+    </div>
+    <div class="room-card">
+      <img class="room-img" src="https://be.synxis.com/shs-ngbe-image-resizer/images/hotel/51857/images/room/superior-room-be-01.jpg" alt="Superior Room">
+      <div class="room-overlay"></div>
+      <div class="room-info">
+        <div class="room-type">Superior</div>
+        <div class="room-name">Superior Room</div>
+        <div class="room-price">From <span>€160</span> / night</div>
+      </div>
+    </div>
+    <div class="room-card">
+      <img class="room-img" src="https://be.synxis.com/shs-ngbe-image-resizer/images/hotel/51857/images/room/superior-plus-twin-room-be-01.jpg" alt="Standard Room">
+      <div class="room-overlay"></div>
+      <div class="room-info">
+        <div class="room-type">Classic</div>
+        <div class="room-name">Classic Room</div>
+        <div class="room-price">From <span>€135</span> / night</div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- DINING -->
+<section id="dining">
+  <div class="dining-images reveal">
+    <div class="dining-img">
+      <img src="https://www.themethotel.gr/wp-content/uploads/2017/09/chan_rest2.jpg" alt="Chan Restaurant">
+    </div>
+    <div class="dining-img">
+      <img src="https://www.themethotel.gr/wp-content/uploads/2017/09/chan_rest3.jpg" alt="Sky Bar">
+    </div>
+    <div class="dining-img">
+      <img src="https://www.themethotel.gr/wp-content/uploads/2017/09/chan_bar_im.jpg" alt="Long Bar">
+    </div>
+  </div>
+  <div class="dining-text">
+    <p class="section-label reveal">Culinary Experiences</p>
+    <h2 class="section-title reveal reveal-delay-1">Taste the<br><em>Extraordinary</em></h2>
+    <p class="section-body reveal reveal-delay-2">From Panasian delicacies to modern Greek cuisine, The Met Hotel's dining venues are crafted for those who appreciate the art of fine food and extraordinary ambience.</p>
+    <div class="restaurant-list reveal reveal-delay-3">
+      <div class="restaurant-item">
+        <div>
+          <div class="rest-name">Chan Restaurant</div>
+          <div class="rest-cuisine">Panasian & Modern Greek Cuisine</div>
+        </div>
+        <span class="rest-arrow">→</span>
+      </div>
+      <div class="restaurant-item">
+        <div>
+          <div class="rest-name">SKY BAR</div>
+          <div class="rest-cuisine">360° Views · Cocktails & Spirits · 7th Floor</div>
+        </div>
+        <span class="rest-arrow">→</span>
+      </div>
+      <div class="restaurant-item">
+        <div>
+          <div class="rest-name">The Long Bar</div>
+          <div class="rest-cuisine">22-Carat Gold-Plated Wall · Signature Cocktails</div>
+        </div>
+        <span class="rest-arrow">→</span>
+      </div>
+      <div class="restaurant-item">
+        <div>
+          <div class="rest-name">Avenue 48</div>
+          <div class="rest-cuisine">Greek Breakfast Buffet · All-Day Dining</div>
+        </div>
+        <span class="rest-arrow">→</span>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- PARALLAX QUOTE -->
+<div class="parallax-quote">
+  <div class="quote-mark">"</div>
+  <blockquote class="reveal">
+    "Modern design, exceptional service, and a great rooftop bar — The Met Hotel is the safe choice for Thessaloniki, and so much more."
+    <cite>— Verified Guest Review</cite>
+  </blockquote>
+</div>
+ 
+<!-- AMENITIES -->
+<section id="amenities">
+  <p class="section-label">Wellness & Amenities</p>
+  <h2 class="section-title">Beyond<br><em>Expectations</em></h2>
+  <p class="section-body">Indulge in our world-class facilities, from the rooftop infinity pool to the award-winning spa and state-of-the-art fitness center.</p>
+  <div class="amenities-grid">
+    <div class="amenity-card reveal">
+      <span class="amenity-icon">♨</span>
+      <div class="amenity-name">Luxury Spa</div>
+      <div class="amenity-desc">Hammam, aromatherapy, body treatments, and private couples' rooms for total rejuvenation.</div>
+    </div>
+    <div class="amenity-card reveal reveal-delay-1">
+      <span class="amenity-icon">◉</span>
+      <div class="amenity-name">Rooftop Pool</div>
+      <div class="amenity-desc">18-metre outdoor pool on the 7th floor with breathtaking views of Thermaikos Gulf.</div>
+    </div>
+    <div class="amenity-card reveal reveal-delay-2">
+      <span class="amenity-icon">◈</span>
+      <div class="amenity-name">Conference Centre</div>
+      <div class="amenity-desc">13 versatile meeting rooms with state-of-the-art technology for corporate events.</div>
+    </div>
+    <div class="amenity-card reveal reveal-delay-3">
+      <span class="amenity-icon">❈</span>
+      <div class="amenity-name">Art Collection</div>
+      <div class="amenity-desc">A curated collection of international avant-garde artworks throughout the entire hotel.</div>
+    </div>
+    <div class="amenity-card reveal">
+      <span class="amenity-icon">⊕</span>
+      <div class="amenity-name">Fitness Center</div>
+      <div class="amenity-desc">Fully equipped gym open daily with professional equipment for your wellness routine.</div>
+    </div>
+    <div class="amenity-card reveal reveal-delay-1">
+      <span class="amenity-icon">⌂</span>
+      <div class="amenity-name">Free Parking</div>
+      <div class="amenity-desc">One of Thessaloniki's largest underground parking facilities with 200 spaces.</div>
+    </div>
+    <div class="amenity-card reveal reveal-delay-2">
+      <span class="amenity-icon">⇌</span>
+      <div class="amenity-name">City Shuttle</div>
+      <div class="amenity-desc">Complimentary shuttle service connecting the hotel to Aristotelous Square daily.</div>
+    </div>
+    <div class="amenity-card reveal reveal-delay-3">
+      <span class="amenity-icon">◇</span>
+      <div class="amenity-name">Hair Salon</div>
+      <div class="amenity-desc">On-site professional hair salon offering grooming and styling services for guests.</div>
+    </div>
+  </div>
+</section>
+ 
+<!-- SKY BAR -->
+<div class="skybar">
+  <div class="skybar-bg"></div>
+  <div class="skybar-content reveal">
+    <div class="skybar-badge">7th Floor Experience</div>
+    <h2 class="section-title" style="text-align:center;max-width:700px;margin:0 auto 20px;">The <em>SKY BAR</em></h2>
+    <p style="font-size:13px;opacity:0.6;letter-spacing:1px;text-align:center;max-width:500px;margin:0 auto 36px;line-height:2;">A 360-degree panoramic view of Thessaloniki and the shimmering Thermaikos Gulf — the city's most exclusive rooftop experience.</p>
+    <a href="#booking" class="btn-primary">Reserve a Table</a>
+    <div class="skybar-detail">Open late May — September · Monday to Friday · 9PM — 2AM</div>
+  </div>
+</div>
+ 
+<!-- GALLERY -->
+<section id="gallery">
+  <p class="section-label reveal">Visual Journey</p>
+  <h2 class="section-title reveal reveal-delay-1">Gallery</h2>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item">
+      <img src="https://money-tourism.gr/wp-content/uploads/2018/09/the_met_Entrance.jpg" alt="Hotel exterior">
+    </div>
+    <div class="gallery-item">
+      <img src="https://thessalonikiconventionbureau.gr/wp-content/uploads/2021/04/The-Met-Hotel-VP.CF052879-scaled.jpg" alt="Luxury room">
+    </div>
+    <div class="gallery-item">
+      <img src="https://thessalonikiconventionbureau.gr/wp-content/uploads/2021/04/The-Met-Hotel-VP.CF052582-scaled.jpg" alt="Pool area">
+    </div>
+    <div class="gallery-item">
+      <img src="https://www.ekdromi.gr/public/images/upload/1059224the_met_hotel_thessaloniki.jpg" alt="Spa wellness">
+    </div>
+    <div class="gallery-item">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipMX2benXeQb6H_Q8jRbLmNZ4URyXumwiK6oE2b4=w600-h485-p-k-no" alt="Restaurant">
+    </div>
+    <div class="gallery-item">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipNbW1z-81OVUb6cE_l7d7C1gfKM0VO2ipGd53HD=w600-h485-p-k-no" alt="Hotel lobby">
+    </div>
+    <div class="gallery-item">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipOKPcxJX6j0MUXbA8lfMzrtLgqP9Wu5u4wmPzO9=w600-h485-p-k-no" alt="Bar area">
+    </div>
+    <div class="gallery-item">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipN_t6uNYffZY1qqpWt2kzapOg3n0RC5TsGFD6Es=w600-h988-p-k-no" alt="City views">
+    </div>
+    <div class="gallery-item">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipN7sEDeiO5eAFLBsxBe-CWeV5qfM0zizG_B5evc=w600-h485-p-k-no" alt="City views">
+    </div>
+    <div class="gallery-item">
+      <img src="https://www.designhotels.com/media/dzjnhfyi/the-met-hotel.jpg?width=768&height=900&format=webp&quality=80&v=1d8b3d26e99b1e0" alt="City views">
+    </div>
+    <div class="gallery-item">
+      <img src="https://www.thessalonikiguide.gr/wp-content/uploads/2019/07/NON-Rooftop.jpg" alt="City views">
+    </div>
+  </div>
+</section>
+ 
+<!-- ART COLLECTION -->
+<section id="art">
+  <div class="art-visual reveal">
+    <div class="art-frame">
+      <img src="https://www.themethotel.gr/wp-content/uploads/2024/11/untitled-1.jpg" alt="Art in lobby">
+    </div>
+    <div class="art-frame">
+      <img src="https://www.themethotel.gr/wp-content/uploads/2024/11/james-1-300x225.jpg" alt="Art detail">
+    </div>
+  </div>
+  <div class="art-text">
+    <div class="art-tag reveal">World-Class Art</div>
+    <h2 class="section-title reveal reveal-delay-1">A Living<br><em>Art Gallery</em></h2>
+    <p class="section-body reveal reveal-delay-2">
+      The Met Hotel is home to an extraordinary collection of works by leading exponents of the international avant-garde. Black-and-white originals by German photographer Ralph Baiker, alongside curated pieces from around the globe, transform every corridor into a gallery experience.
+    </p>
+    <p class="section-body reveal reveal-delay-3" style="margin-top:20px;">
+      The hotel's architectural vision, by Tasos Zeppos, creates spaces where art is not decoration — it is the soul of every room. Wenge wood floors, Corian bathrooms, and a 22-carat gold-plated Long Bar complete the picture.
+    </p>
+    <a href="#gallery" class="btn-secondary reveal reveal-delay-4" style="margin-top:36px;display:inline-block;">Explore the Collection →</a>
+  </div>
+</section>
+ 
+<!-- LOCATION -->
+<section id="location">
+  <div>
+    <p class="section-label reveal">Find Us</p>
+    <h2 class="section-title reveal reveal-delay-1">In the Heart<br>of <em>Thessaloniki</em></h2>
+    <p class="section-body reveal reveal-delay-2">
+      Perfectly situated in the vibrant New Harbour district, just minutes from the historic city centre, monuments, and the White Tower.
+    </p>
+    <div class="location-details reveal reveal-delay-3">
+      <div class="location-item">
+        <span class="loc-icon">⊙</span>
+        <div>
+          <div class="loc-title">Address</div>
+          <div class="loc-value">48, 26th October Street, Thessaloniki 546 27, Greece</div>
+        </div>
+      </div>
+      <div class="location-item">
+        <span class="loc-icon">☏</span>
+        <div>
+          <div class="loc-title">Telephone</div>
+          <div class="loc-value">+30 2310 817 000</div>
+        </div>
+      </div>
+      <div class="location-item">
+        <span class="loc-icon">✉</span>
+        <div>
+          <div class="loc-title">Email</div>
+          <div class="loc-value">reservations@themethotel.gr</div>
+        </div>
+      </div>
+      <div class="location-item">
+        <span class="loc-icon">✈</span>
+        <div>
+          <div class="loc-title">Airport Distance</div>
+          <div class="loc-value">25 minutes · Thessaloniki International "Makedonia"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="location-map reveal reveal-delay-2" style="border:1px solid rgba(201,168,76,0.2);overflow:hidden;">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3027.4!2d22.9294!3d40.6381!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14a839117c1fa7b3%3A0xb5ad8dd1a04c7a24!2sThe%20Met%20Hotel!5e0!3m2!1sen!2sgr!4v1716000000000!5m2!1sen!2sgr"
+      width="100%"
+      height="100%"
+      style="border:0; filter: invert(90%) hue-rotate(180deg) saturate(0.3) brightness(0.85);"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+ 
+<!-- BOOKING -->
+<section id="booking">
+  <p class="section-label reveal">Direct Booking Benefits</p>
+  <h2 class="booking-title reveal reveal-delay-1">Reserve Your<br><em>Experience</em></h2>
+  <p class="booking-sub reveal reveal-delay-2">Free parking · Room upgrade · Late check-out · 10% off spa treatments</p>
+  <div class="booking-form reveal reveal-delay-3">
+    <input class="booking-input" type="text" placeholder="Check In">
+    <input class="booking-input" type="text" placeholder="Check Out">
+    <input class="booking-input" type="text" placeholder="Guests">
+    <input class="booking-input" type="text" placeholder="Room Type">
+    <button class="booking-submit">Check Availability</button>
+  </div>
+  <div class="booking-contact reveal reveal-delay-4">
+    <div class="contact-item">
+      <div class="contact-label">Reservations</div>
+      <div class="contact-value">+30 2310 817 000</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label">Email</div>
+      <div class="contact-value">reservations@themethotel.gr</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label">Website</div>
+      <div class="contact-value">www.themethotel.gr</div>
+    </div>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <span class="footer-logo">THE MET</span>
+    <p class="footer-tagline">A distinguished member of Design Hotels™ and Marriott Bonvoy. Luxury hospitality in the heart of Thessaloniki since 2007.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Hotel</h4>
+    <a href="#about">About</a>
+    <a href="#rooms">Rooms & Suites</a>
+    <a href="#amenities">Spa & Wellness</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#art">Art Collection</a>
+  </div>
+  <div class="footer-col">
+    <h4>Dining</h4>
+    <a href="#dining">Chan Restaurant</a>
+    <a href="#dining">Sky Bar</a>
+    <a href="#dining">The Long Bar</a>
+    <a href="#dining">Avenue 48</a>
+  </div>
+  <div class="footer-col">
+    <h4>Contact</h4>
+    <p>48 October 26th Street</p>
+    <p>Thessaloniki, 546 27</p>
+    <p>+30 2310 817 000</p>
+    <p>reservations@themethotel.gr</p>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 The Met Hotel Thessaloniki. All rights reserved.</span>
+  <div class="footer-social">
+    <a href="#" class="social-link">Instagram</a>
+    <a href="#" class="social-link">Facebook</a>
+    <a href="#" class="social-link">LinkedIn</a>
+  </div>
+</div>
+ 
+<script>
+  // Loader
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+      document.getElementById('heroBg').classList.add('loaded');
+      document.getElementById('heroContent').classList.add('visible');
+    }, 2800);
+  });
+ 
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.querySelectorAll('a, button, .room-card, .gallery-item, .restaurant-item').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '16px'; cursor.style.height = '16px';
+      ring.style.width = '56px'; ring.style.height = '56px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '8px'; cursor.style.height = '8px';
+      ring.style.width = '36px'; ring.style.height = '36px';
+    });
+  });
+ 
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+ 
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+ 
+  // Counter animation
+  function animateCounter(el, target, duration = 2000) {
+    let start = 0;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) {
+        el.textContent = target;
+        clearInterval(timer);
+      } else {
+        el.textContent = Math.floor(start);
+      }
+    }, 16);
+  }
+ 
+  const statsObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const nums = entry.target.querySelectorAll('.stat-num');
+        nums.forEach(num => {
+          const target = parseInt(num.dataset.target);
+          animateCounter(num, target);
+        });
+        statsObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  const statsStrip = document.querySelector('.stats-strip');
+  if (statsStrip) statsObs.observe(statsStrip);
+ 
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
